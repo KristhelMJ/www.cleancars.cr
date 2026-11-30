@@ -6,6 +6,7 @@
     --color-celeste-claro: #9ad8ff;
     --color-oscuro: #035388;
     --color-texto: #334155;
+    --font-family-site: "Century Gothic";
     --espacio-seccion: 90px;
     --layout-max-width: 1160px;
     --layout-gutter-half: 12px;
@@ -19,16 +20,20 @@ html, body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
-    font-weight: 600;
+    font-family: var(--font-family-site);
+    font-weight: 500;
     color: var(--color-texto);
     line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+    font-family: var(--font-family-site);
     font-weight: 700;
     color: var(--color-oscuro);
+}
+
+button, input, select, textarea {
+    font-family: var(--font-family-site);
 }
 
 a, a:hover, a:focus, a:active {
@@ -229,7 +234,7 @@ section[id] {
 
 .titulo_azul_oscuro {
     color: var(--color-principal);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.5px;
 }
 
@@ -299,7 +304,7 @@ section[id] {
     color: #ffffff;
     font-size: 15px;
     line-height: 1.25;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .paquete_body {
@@ -365,6 +370,10 @@ section[id] {
     box-shadow: 0 12px 24px rgba(3, 83, 136, 0.14);
 }
 
+.promo_container {
+    margin-top: 48px;
+}
+
 .extra_img_circular {
     width: 202px;
     height: 202px;
@@ -403,12 +412,120 @@ section[id] {
 }
 
 .banner_promo {
-    background-color: var(--color-celeste);
-    color: #ffffff;
+    display: flex;
+    max-width: var(--layout-max-width);
+    margin-right: auto;
+    margin-left: auto;
+    overflow: hidden;
+    border: 1px solid #d6edfa;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #f1faff, #ffffff);
+    box-shadow: 0 10px 28px rgba(3, 83, 136, 0.12);
+}
+
+.promo_imagen {
+    flex: 0 0 36%;
+    width: 36%;
+    min-height: 300px;
+    object-fit: cover;
+}
+
+.promo_contenido {
+    align-self: center;
+    padding: 32px clamp(24px, 5vw, 56px);
+}
+
+.promo_etiqueta {
+    margin: 0 0 8px;
+    color: var(--color-principal);
+    font-size: 12px;
     font-weight: 700;
-    font-size: 18px;
-    padding: 20px 18px;
-    letter-spacing: 0.8px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.promo_contenido h3 {
+    margin: 0 0 12px;
+    color: var(--color-principal);
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.promo_descripcion {
+    max-width: 580px;
+    margin: 0 0 20px;
+    color: var(--color-texto);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.promo_recompensa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.promo_progreso {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.promo_progreso li {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #9ad8ff;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--color-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.promo_gratis {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: var(--color-principal);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 767.98px) {
+    .banner_promo {
+        flex-direction: column;
+    }
+
+    .promo_imagen {
+        flex: auto;
+        width: 100%;
+        min-height: 0;
+        height: 210px;
+    }
+
+    .promo_contenido {
+        padding: 24px 20px 28px;
+    }
+
+    .promo_recompensa {
+        gap: 10px;
+    }
+
+    .promo_progreso {
+        gap: 6px;
+    }
+
+    .promo_progreso li {
+        width: 29px;
+        height: 29px;
+    }
 }
 
 /* ====== COBERTURA ====== */
@@ -418,7 +535,7 @@ section[id] {
 
 .titulo_cobertura {
     color: var(--color-principal);
-    font-weight: 800;
+    font-weight: 700;
     font-size: 38px;
     letter-spacing: 0.5px;
     margin-bottom: 12px;
@@ -427,6 +544,7 @@ section[id] {
 .subtitulo_cobertura {
     color: var(--color-principal);
     font-size: 15px;
+    font-weight: 600;
     line-height: 1.5;
 }
 
@@ -564,7 +682,7 @@ section[id] {
 .horario_bloque h2 {
     margin: 0 0 16px;
     font-size: 29px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .seguro_bloque h2 {
@@ -582,7 +700,7 @@ section[id] {
     margin: 0;
     color: var(--color-principal);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.25;
 }
 
@@ -609,7 +727,7 @@ section[id] {
 .horario_dias {
     margin: 0 0 8px;
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 500;
     color: #e2f1fc;
 }
 
@@ -691,7 +809,7 @@ section[id] {
     margin: 0;
     color: #064b7c;
     font-size: clamp(26px, 3vw, 35px);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.2;
 }
 
@@ -787,7 +905,7 @@ section[id] {
     min-height: 38px;
     margin: 22px 0;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
@@ -1220,7 +1338,11 @@ section[id] {
     flex-direction: column;
     align-items: flex-end;
     gap: 12px;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-family-site);
+}
+
+.leaflet-container {
+    font-family: var(--font-family-site);
 }
 
 #zw-wa-btn {
@@ -1327,4 +1449,3 @@ section[id] {
         height: 280px;
     }
 }
-
