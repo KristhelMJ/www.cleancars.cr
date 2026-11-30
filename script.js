@@ -1,5 +1,4 @@
 
-
 document.addEventListener("DOMContentLoaded", function () {
     const whatsappWidget = document.getElementById("zw-wa");
     const whatsappBubble = document.getElementById("zw-wa-bubble");
@@ -366,7 +365,7 @@ const BASE_LAT = 9.353863;
             rating: 5
         },
         {
-            name: "Luis Mendoza",
+            name: "luis Mendoza",
             comment: "Dejaron el auto impecable por dentro y por fuera",
             rating: 5
         },
@@ -384,6 +383,8 @@ const BASE_LAT = 9.353863;
 
     const marqueeWrapper = document.getElementById("marqueeWrapper");
     const marqueeTrack = document.getElementById("marqueeTrack");
+    const previousButton = document.getElementById("reviewsPrev");
+    const nextButton = document.getElementById("reviewsNext");
     const openModalBtn = document.getElementById("openModalBtn");
     const ratingModal = document.getElementById("ratingModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
@@ -400,6 +401,8 @@ const BASE_LAT = 9.353863;
     if (
         !marqueeWrapper ||
         !marqueeTrack ||
+        !previousButton ||
+        !nextButton ||
         !openModalBtn ||
         !ratingModal ||
         !closeModalBtn ||
@@ -441,14 +444,8 @@ const BASE_LAT = 9.353863;
     }
 
     let testimonials = [...savedTestimonials, ...initialTestimonials.map((item) => ({ ...item }))];
-    let scrollPosition = 0;
-    let isPaused = false;
-    let animationFrameId = null;
-    let autoScrollEnabled = false;
     let previousBodyOverflow = "";
-    const desktopQuery = window.matchMedia("(min-width: 992px)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const scrollSpeed = 0.65;
 
     function escapeHTML(value) {
         const element = document.createElement("div");
@@ -461,78 +458,56 @@ const BASE_LAT = 9.353863;
         return "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
     }
 
-    function createCardElement(item, isDuplicate) {
+    function createCardElement(item) {
         const card = document.createElement("article");
         const rating = Math.max(1, Math.min(5, Number(item.rating) || 5));
+        const initials = item.name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((part) => Array.from(part)[0] || "")
+            .join("")
+            .toUpperCase();
         card.className = "reviews-card";
         card.setAttribute("aria-label", `Testimonio de ${item.name}, ${rating} de 5 estrellas`);
-        if (isDuplicate) card.setAttribute("aria-hidden", "true");
         card.innerHTML = `
-            <div>
-                <p class="reviews-comment">${escapeHTML(item.comment)}</p>
-                <p class="reviews-author">${escapeHTML(item.name)}</p>
-            </div>
             <div class="reviews-stars" aria-hidden="true">${renderStars(rating)}</div>
+            <p class="reviews-comment">${escapeHTML(item.comment)}</p>
+            <div class="reviews-author">
+                <span class="reviews-avatar" aria-hidden="true">${escapeHTML(initials)}</span>
+                <span>${escapeHTML(item.name)}</span>
+            </div>
         `;
         return card;
     }
 
     function renderCarousel() {
         marqueeTrack.replaceChildren();
-        const copies = autoScrollEnabled ? 2 : 1;
-
-        for (let copyIndex = 0; copyIndex < copies; copyIndex++) {
-            testimonials.forEach((item) => {
-                marqueeTrack.appendChild(createCardElement(item, copyIndex > 0));
-            });
-        }
-
-        scrollPosition = 0;
-        marqueeTrack.style.transform = "translateX(0px)";
+        testimonials.forEach((item) => marqueeTrack.appendChild(createCardElement(item)));
         marqueeWrapper.scrollLeft = 0;
+        updateArrowState();
     }
 
-    function canAutoScroll() {
-        return autoScrollEnabled && !isPaused && ratingModal.hidden && !document.hidden;
+    function updateArrowState() {
+        const maxScroll = marqueeWrapper.scrollWidth - marqueeWrapper.clientWidth;
+        previousButton.disabled = marqueeWrapper.scrollLeft <= 1;
+        nextButton.disabled = marqueeWrapper.scrollLeft >= maxScroll - 1;
     }
 
-    function stopAutoScroll() {
-        if (animationFrameId !== null) {
-            window.cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-        }
-    }
+    function scrollReviews(direction) {
+        const cards = Array.from(marqueeTrack.children);
+        const firstCard = cards[0];
+        if (!firstCard) return;
 
-    function animateMarquee() {
-        animationFrameId = null;
-        if (!canAutoScroll()) return;
-
-        const secondCopy = marqueeTrack.children[testimonials.length];
-        const loopWidth = secondCopy ? secondCopy.offsetLeft : 0;
-        if (loopWidth > 0) {
-            scrollPosition = (scrollPosition + scrollSpeed) % loopWidth;
-            marqueeTrack.style.transform = `translateX(-${scrollPosition}px)`;
-        }
-
-        animationFrameId = window.requestAnimationFrame(animateMarquee);
-    }
-
-    function updateAutoScroll() {
-        const nextAutoScroll = desktopQuery.matches && !reducedMotionQuery.matches;
-        if (nextAutoScroll !== autoScrollEnabled) {
-            stopAutoScroll();
-            autoScrollEnabled = nextAutoScroll;
-            marqueeWrapper.classList.toggle("is-autoplay", autoScrollEnabled);
-            renderCarousel();
-        }
-
-        if (canAutoScroll()) {
-            if (animationFrameId === null) {
-                animationFrameId = window.requestAnimationFrame(animateMarquee);
-            }
-        } else {
-            stopAutoScroll();
-        }
+        const gap = Number.parseFloat(window.getComputedStyle(marqueeTrack).columnGap) || 0;
+        const amount = firstCard.getBoundingClientRect().width + gap;
+        const currentIndex = Math.round(marqueeWrapper.scrollLeft / amount);
+        const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction));
+        const maxScroll = Math.max(0, marqueeWrapper.scrollWidth - marqueeWrapper.clientWidth);
+        marqueeWrapper.scrollTo({
+            left: Math.min(maxScroll, targetIndex * amount),
+            behavior: reducedMotionQuery.matches ? "auto" : "smooth"
+        });
     }
 
     function updateStarUI(selectedValue) {
@@ -554,8 +529,6 @@ const BASE_LAT = 9.353863;
     }
 
     function openModal() {
-        isPaused = true;
-        stopAutoScroll();
         previousBodyOverflow = document.body.style.overflow;
         ratingModal.hidden = false;
         document.body.style.overflow = "hidden";
@@ -567,15 +540,6 @@ const BASE_LAT = 9.353863;
         resetForm();
         document.body.style.overflow = previousBodyOverflow;
         openModalBtn.focus();
-        isPaused = marqueeWrapper.matches(":hover") || marqueeWrapper.contains(document.activeElement);
-        updateAutoScroll();
-    }
-
-    function resumeAfterInteraction() {
-        if (ratingModal.hidden) {
-            isPaused = marqueeWrapper.matches(":hover") || marqueeWrapper.contains(document.activeElement);
-            updateAutoScroll();
-        }
     }
 
     starButtons.forEach((button) => {
@@ -611,26 +575,10 @@ const BASE_LAT = 9.353863;
         if (event.key === "Escape" && !ratingModal.hidden) closeModal();
     });
 
-    document.addEventListener("visibilitychange", updateAutoScroll);
-    window.addEventListener("resize", updateAutoScroll);
-    marqueeWrapper.addEventListener("mouseenter", () => {
-        isPaused = true;
-        updateAutoScroll();
-    });
-    marqueeWrapper.addEventListener("mouseleave", resumeAfterInteraction);
-    marqueeWrapper.addEventListener("focusin", () => {
-        isPaused = true;
-        updateAutoScroll();
-    });
-    marqueeWrapper.addEventListener("focusout", resumeAfterInteraction);
-
-    if (typeof desktopQuery.addEventListener === "function") {
-        desktopQuery.addEventListener("change", updateAutoScroll);
-        reducedMotionQuery.addEventListener("change", updateAutoScroll);
-    } else {
-        desktopQuery.addListener(updateAutoScroll);
-        reducedMotionQuery.addListener(updateAutoScroll);
-    }
+    previousButton.addEventListener("click", () => scrollReviews(-1));
+    nextButton.addEventListener("click", () => scrollReviews(1));
+    marqueeWrapper.addEventListener("scroll", updateArrowState, { passive: true });
+    window.addEventListener("resize", updateArrowState);
 
     ratingForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -660,8 +608,5 @@ const BASE_LAT = 9.353863;
 
     ratingModal.hidden = true;
     updateStarUI(5);
-    autoScrollEnabled = desktopQuery.matches && !reducedMotionQuery.matches;
-    marqueeWrapper.classList.toggle("is-autoplay", autoScrollEnabled);
     renderCarousel();
-    updateAutoScroll();
 })();
