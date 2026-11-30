@@ -718,6 +718,7 @@ section[id] {
     color: var(--color-principal);
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
     cursor: pointer;
+    touch-action: manipulation;
     transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
@@ -1069,14 +1070,14 @@ section[id] {
 
 @media (max-width: 600px) {
     .reviews-carousel {
-        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
         gap: 8px;
         width: calc(100% - 32px);
     }
 
     .reviews-arrow {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     .reviews-arrow svg {
@@ -1103,7 +1104,6 @@ section[id] {
         min-width: 0;
     }
 }
-
 @media (prefers-reduced-motion: reduce) {
     .reviews-card,
     .reviews-open-modal,
