@@ -1104,6 +1104,7 @@ section[id] {
         min-width: 0;
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .reviews-card,
     .reviews-open-modal,
@@ -1326,3 +1327,4 @@ section[id] {
         height: 280px;
     }
 }
+
