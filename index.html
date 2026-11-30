@@ -37,9 +37,9 @@
                     <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
                         <ul id="nav" class="navbar-nav ml-auto">
                             <li class="nav-item active"><a class="page-scroll" href="#inicio">Inicio</a></li>
+                            <li class="nav-item"><a class="page-scroll" href="#seguro">Seguro</a></li>
                             <li class="nav-item"><a class="page-scroll" href="#paquetes">Paquetes</a></li>
                             <li class="nav-item"><a class="page-scroll" href="#cobertura">Cobertura</a></li>
-                            <li class="nav-item"><a class="page-scroll" href="#seguro">Seguro</a></li>
                             <li class="nav-item"><a class="page-scroll" href="#contacto">Contacto</a></li>
                         </ul>
                     </div>
@@ -48,16 +48,15 @@
         </div>
     </header>
 
-    <!--====== 1. SECCIÓN INICIO + GALERÍA ======-->
+    <!--====== 1. INICIO Y PRESENTACIÓN ======-->
     <section id="inicio" class="inicio_seccion">
-        <div class="hero_area d-flex align-items-center">
+        <div class="hero_area d-flex align-items-start">
             <div class="container">
-                <div class="row">
-                    <div class="col-lg-7 col-md-10">
+                <div class="row justify-content-start">
+                    <div class="col-lg-6 col-md-10">
                         <div class="hero_content">
                             <p class="mb-2 font-italic">¡Bienvenido a CleanCars!</p>
                             <h1>“Tu auto limpio, estés donde estés”</h1>
-                            
                             <a href="#paquetes" class="main-btn page-scroll">Ver Paquetes</a>
                         </div>
                     </div>
@@ -67,60 +66,89 @@
 
         <div class="descripcion_servicio">
             <div class="container">
-                <div class="descripcion_servicio_content">
-                    <h2>CleanCars</h2>
-                    <p>Un servicio de lavado de vehículos a domicilio, ubicado en Pérez Zeledón. Será un gusto ofrecerle atención personalizada y calidad en cada detalle.</p>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div id="galeria-slider" class="carousel slide galeria_slider" data-ride="carousel" data-interval="4000">
+                            <ol class="carousel-indicators">
+                                <li data-target="#galeria-slider" data-slide-to="0" class="active"></li>
+                                <li data-target="#galeria-slider" data-slide-to="1"></li>
+                                <li data-target="#galeria-slider" data-slide-to="2"></li>
+                            </ol>
+
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="assets/img/galeria.jpg" class="d-block w-100 slide_img" alt="Lavado exterior CleanCars">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Lavado Detallado a Domicilio</h5>
+                                        <p>Cuidamos cada rincón de tu vehículo en Pérez Zeledón.</p>
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="assets/img/galeriaa.jpg" class="d-block w-100 slide_img" alt="Limpieza interior">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Limpieza Profunda de Interiores</h5>
+                                        <p>Productos especializados para tapicería y tablero.</p>
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item">
+                                    <img src="assets/img/galeriaaa.jpg" class="d-block w-100 slide_img" alt="Acabado brillante">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Resultados Impecables</h5>
+                                        <p>Tu auto limpio, estés donde estés.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a class="carousel-control-prev" href="#galeria-slider" role="button" data-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Anterior</span>
+                            </a>
+                            <a class="carousel-control-next" href="#galeria-slider" role="button" data-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Siguiente</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="descripcion_servicio_content">
+                            <h2>CleanCars</h2>
+                            <p>Un servicio de lavado de vehículos a domicilio, ubicado en Pérez Zeledón. Será un gusto ofrecerle atención personalizada y calidad en cada detalle.</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="container">
-            <div id="galeria-slider" class="carousel slide galeria_slider" data-ride="carousel" data-interval="4000">
-                <ol class="carousel-indicators">
-                    <li data-target="#galeria-slider" data-slide-to="0" class="active"></li>
-                    <li data-target="#galeria-slider" data-slide-to="1"></li>
-                    <li data-target="#galeria-slider" data-slide-to="2"></li>
-                </ol>
-
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="assets/img/galeria.jpg" class="d-block w-100 slide_img" alt="Lavado exterior CleanCars">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Lavado Detallado a Domicilio</h5>
-                            <p>Cuidamos cada rincón de tu vehículo en Pérez Zeledón.</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="assets/img/galeriaa.jpg" class="d-block w-100 slide_img" alt="Limpieza interior">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Limpieza Profunda de Interiores</h5>
-                            <p>Productos especializados para tapicería y tablero.</p>
-                        </div>
-                    </div>
-
-                    <div class="carousel-item">
-                        <img src="assets/img/galeriaaa.jpg" class="d-block w-100 slide_img" alt="Acabado brillante">
-                        <div class="carousel-caption d-none d-md-block">
-                            <h5>Resultados Impecables</h5>
-                            <p>Tu auto limpio, estés donde estés.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <a class="carousel-control-prev" href="#galeria-slider" role="button" data-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="sr-only">Anterior</span>
-                </a>
-                <a class="carousel-control-next" href="#galeria-slider" role="button" data-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="sr-only">Siguiente</span>
-                </a>
             </div>
         </div>
     </section>
 
-    <!--====== 2. SECCIÓN PAQUETES Y SERVICIOS EXTRA ======-->
+    <!--====== 2. RESPALDO Y DISPONIBILIDAD ======-->
+    <section id="seguro" class="confianza_seccion">
+        <div class="container">
+            <div class="confianza_bloques">
+                <article class="seguro_bloque">
+                    <div class="seguro_contenido">
+                        <h2>SEGURO</h2>
+                        <p class="seguro_texto">
+                            CleanCars cuenta con un seguro de daños a la propiedad con el fin de darte tranquilidad y respaldo frente a posibles accidentes que puedan dañar tu vehículo o propiedad.
+                        </p>
+                    </div>
+                    <img class="seguro_imagen" src="assets/img/seguro.jpeg" alt="Manos protegiendo un automóvil">
+                </article>
+                <article class="horario_bloque">
+                    <div class="horario_contenido">
+                        <h2>HORARIO</h2>
+                        <p class="horario_dias">Lunes a Viernes: <strong>7:00 am - 3:00 pm</strong></p>
+                        <p class="horario_nota"><strong>Se trabaja únicamente bajo cita previa.</strong></p>
+                    </div>
+                    <img class="horario_icono" src="assets/img/horario.svg" alt="" aria-hidden="true">
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!--====== 3. SECCIÓN PAQUETES Y SERVICIOS EXTRA ======-->
     <section id="paquetes">
         <div class="paquetes_fondo seccion_espacio">
             <div class="container">
@@ -131,106 +159,79 @@
                 </div>
 
                 <div class="row justify-content-center">
-                    <div class="col-lg-7 col-md-9" id="acordeonPaquetes">
+                    <div class="col-lg-10 col-md-11" id="listaPaquetes">
 
                         <!-- PAQUETE 1: Lavado Flash -->
-                        <div class="paquete_item paquete_blanco mb-3">
-                            <div class="paquete_header d-flex align-items-center justify-content-between" data-toggle="collapse"
-                                data-target="#collapseFlash" aria-expanded="false" aria-controls="collapseFlash">
-                                <div class="d-flex align-items-center">
-                                    <div class="paquete_icono mr-3">
-                                        <img src="assets/img/rayo.svg" alt="Icono Flash">
-                                    </div>
-                                    <div>
-                                        <span class="paquete_nombre d-block">Lavado Flash</span>
-                                        <span class="paquete_precio">₡10 000</span>
-                                    </div>
-                                </div>
-                                <span class="paquete_flecha">&#9662;</span>
-                            </div>
-                            <div id="collapseFlash" class="collapse" data-parent="#acordeonPaquetes">
-                                <div class="paquete_body">
-                                    <p class="mb-2">Lavado rápido y eficiente para mantener tu vehículo limpio.</p>
-                                    <ul class="mb-0 pl-3">
-                                        <li>Prelavado</li>
-                                        <li>Lavado con shampoo premium</li>
-                                        <li>Limpieza de cara frontal de aros y llantas</li>
-                                        <li>Vidrios internos y externos</li>
-                                        <li>Interior Standard + Sanitización Antibacterial</li>
-                                        <li>Secado</li>
-                                    </ul>
-                                    <a href="https://wa.me/50684337144?text=Buenas%20quiero%20consultar%20por%20el%20lavado%20flash!" target="_blank" rel="noopener noreferrer" class="btn_agendar" aria-label="Agendar lavado Flash por WhatsApp">AGENDAR</a>
+                        <article class="paquete_item mb-4">
+                            <div class="paquete_visual paquete_visual_flash">
+                                <div class="paquete_identidad">
+                                    <h3 class="paquete_nombre">Lavado Flash</h3>
+                                    <p class="paquete_precio">₡10 000</p>
                                 </div>
                             </div>
-                        </div>
+                            <div class="paquete_body">
+                                <p class="paquete_descripcion">Lavado rápido y eficiente para mantener tu vehículo limpio.</p>
+                                <ul class="paquete_detalles">
+                                    <li>Prelavado</li>
+                                    <li>Lavado con shampoo premium</li>
+                                    <li>Limpieza de cara frontal de aros y llantas</li>
+                                    <li>Vidrios internos y externos</li>
+                                    <li>Interior Standard + Sanitización Antibacterial</li>
+                                    <li>Secado</li>
+                                </ul>
+                                <a href="https://wa.me/50684337144?text=Buenas%20quiero%20consultar%20por%20el%20lavado%20flash!" target="_blank" rel="noopener noreferrer" class="btn_agendar" aria-label="Agendar lavado Flash por WhatsApp">AGENDAR</a>
+                            </div>
+                        </article>
 
                         <!-- PAQUETE 2: Lavado Integral -->
-                        <div class="paquete_item paquete_azul mb-3">
-                            <div class="paquete_header d-flex align-items-center justify-content-between" data-toggle="collapse"
-                                data-target="#collapseIntegral" aria-expanded="false" aria-controls="collapseIntegral">
-                                <div class="d-flex align-items-center">
-                                    <div class="paquete_icono mr-3">
-                                        <img src="assets/img/gota.svg" alt="Icono agua">
-                                    </div>
-                                    <div>
-                                        <span class="paquete_nombre d-block">Lavado Integral</span>
-                                        <span class="paquete_precio">₡17 000</span>
-                                    </div>
-                                </div>
-                                <span class="paquete_flecha">&#9662;</span>
-                            </div>
-                            <div id="collapseIntegral" class="collapse" data-parent="#acordeonPaquetes">
-                                <div class="paquete_body">
-                                    <p class="mb-2">Lavado completo para mantener tu vehículo en perfectas condiciones.</p>
-                                    <ul class="mb-0 pl-3">
-                                        <li>Prelavado</li>
-                                        <li>Lavado con shampoo premium</li>
-                                        <li>Lavado y acondicionamiento de aros y llantas</li>
-                                        <li>Interior Standard + Sanitización Antibacterial</li>
-                                        <li>Vidrios internos y externos</li>
-                                        <li>Protección de plásticos</li>
-                                        <li>Cera con efecto sheeting</li>
-                                        <li>Secado</li>
-                                    </ul>
-                                    <a href="https://wa.me/50684337144?text=Buenas%20quiero%20consultar%20por%20el%20lavado%20integral!" target="_blank" rel="noopener noreferrer" class="btn_agendar" aria-label="Agendar lavado integral por WhatsApp">AGENDAR</a>
+                        <article class="paquete_item mb-4">
+                            <div class="paquete_visual paquete_visual_integral">
+                                <div class="paquete_identidad">
+                                    <h3 class="paquete_nombre">Lavado Integral</h3>
+                                    <p class="paquete_precio">₡17 000</p>
                                 </div>
                             </div>
-                        </div>
+                            <div class="paquete_body">
+                                <p class="paquete_descripcion">Lavado completo para mantener tu vehículo en perfectas condiciones.</p>
+                                <ul class="paquete_detalles">
+                                    <li>Prelavado</li>
+                                    <li>Lavado con shampoo premium</li>
+                                    <li>Lavado y acondicionamiento de aros y llantas</li>
+                                    <li>Interior Standard + Sanitización Antibacterial</li>
+                                    <li>Vidrios internos y externos</li>
+                                    <li>Protección de plásticos</li>
+                                    <li>Cera con efecto sheeting</li>
+                                    <li>Secado</li>
+                                </ul>
+                                <a href="https://wa.me/50684337144?text=Buenas%20quiero%20consultar%20por%20el%20lavado%20integral!" target="_blank" rel="noopener noreferrer" class="btn_agendar" aria-label="Agendar lavado integral por WhatsApp">AGENDAR</a>
+                            </div>
+                        </article>
 
                         <!-- PAQUETE 3: Lavado Full Shine -->
-                        <div class="paquete_item paquete_blanco mb-3">
-                            <div class="paquete_header d-flex align-items-center justify-content-between" data-toggle="collapse"
-                                data-target="#collapseFull" aria-expanded="false" aria-controls="collapseFull">
-                                <div class="d-flex align-items-center">
-                                    <div class="paquete_icono mr-3">
-                                        <img src="assets/img/carro.svg" alt="Icono carro">
-                                    </div>
-                                    <div>
-                                        <span class="paquete_nombre d-block">Lavado Full Shine</span>
-                                        <span class="paquete_precio">₡20 000</span>
-                                    </div>
-                                </div>
-                                <span class="paquete_flecha">&#9662;</span>
-                            </div>
-                            <div id="collapseFull" class="collapse" data-parent="#acordeonPaquetes">
-                                <div class="paquete_body">
-                                    <p class="mb-2">Lavado completo con acabado premium.</p>
-                                    <ul class="mb-0 pl-3">
-                                        <li>Prelavado</li>
-                                        <li>Lavado con shampoo premium</li>
-                                        <li>Lavado, acondicionamiento y descontaminación de aros y llantas</li>
-                                        <li>Interior Pro + Sanitización Antibacterial</li>
-                                        <li>Interior ThermoClean</li>
-                                        <li>Vidrios internos y externos</li>
-                                        <li>Protección de plásticos</li>
-                                        <li>Cera con efecto sheeting</li>
-                                        <li>Aspirado</li>
-                                        <li>Secado</li>
-                                    </ul>
-                                    <a href="https://wa.me/50684337144?text=Buenas%20quiero%20consultar%20por%20el%20lavado%20Full%20Shine!" target="_blank" rel="noopener noreferrer" class="btn_agendar" aria-label="Agendar lavado Full Shine por WhatsApp">AGENDAR</a>
+                        <article class="paquete_item">
+                            <div class="paquete_visual paquete_visual_shine">
+                                <div class="paquete_identidad">
+                                    <h3 class="paquete_nombre">Lavado Full Shine</h3>
+                                    <p class="paquete_precio">₡20 000</p>
                                 </div>
                             </div>
-                        </div>
+                            <div class="paquete_body">
+                                <p class="paquete_descripcion">Lavado completo con acabado premium.</p>
+                                <ul class="paquete_detalles">
+                                    <li>Prelavado</li>
+                                    <li>Lavado con shampoo premium</li>
+                                    <li>Lavado, acondicionamiento y descontaminación de aros y llantas</li>
+                                    <li>Interior Pro + Sanitización Antibacterial</li>
+                                    <li>Interior ThermoClean</li>
+                                    <li>Vidrios internos y externos</li>
+                                    <li>Protección de plásticos</li>
+                                    <li>Cera con efecto sheeting</li>
+                                    <li>Aspirado</li>
+                                    <li>Secado</li>
+                                </ul>
+                                <a href="https://wa.me/50684337144?text=Buenas%20quiero%20consultar%20por%20el%20lavado%20Full%20Shine!" target="_blank" rel="noopener noreferrer" class="btn_agendar" aria-label="Agendar lavado Full Shine por WhatsApp">AGENDAR</a>
+                            </div>
+                        </article>
 
                     </div>
                 </div>
@@ -272,7 +273,7 @@
         </div>
     </section>
 
-    <!--====== 3. SECCIÓN COBERTURA ======-->
+    <!--====== 4. SECCIÓN COBERTURA ======-->
     <section id="cobertura" class="cobertura_seccion">
         <div class="container">
             <div class="row justify-content-center">
@@ -353,43 +354,29 @@
         </div>
     </section>
 
-    <!--====== 4. SECCIÓN SEGURO Y HORARIO ======-->
-    <section id="seguro">
-        <div class="seguro_bloque text-center">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-7 col-md-9">
-                        <h2 class="titulo_azul_oscuro mb-3">SEGURO</h2>
-                        <p class="seguro_texto m-0">
-                            CleanCars cuenta con un seguro de daños a la propiedad con el fin de darte tranquilidad y respaldo frente a posibles accidentes que puedan dañar tu vehículo o propiedad.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="horario_bloque text-center">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-7 col-md-9">
-                        <h2 class="text-white mb-3">HORARIO</h2>
-                        <p class="horario_dias mb-1">Lunes a Viernes: <strong>7:00 am - 3:00 pm</strong></p>
-                        <p class="horario_nota m-0"><strong>Se trabaja únicamente bajo cita previa.</strong></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-        <!--====== TESTIMONIOS ======-->
+    <!--====== 5. TESTIMONIOS ======-->
     <section id="testimonios" class="reviews-section" aria-labelledby="reviews-title">
         <div class="reviews-header">
             <p class="reviews-subtitle">Testimonios</p>
             <h2 id="reviews-title" class="reviews-title">Lo que dicen nuestros clientes:</h2>
         </div>
 
-        <div class="reviews-marquee-wrapper" id="marqueeWrapper" role="region" aria-label="Opiniones de clientes" tabindex="0">
-            <div class="reviews-marquee-track" id="marqueeTrack"></div>
+        <div class="reviews-carousel">
+            <button type="button" class="reviews-arrow" id="reviewsPrev" aria-label="Ver testimonios anteriores" aria-controls="marqueeWrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                </svg>
+            </button>
+            <div class="reviews-marquee-wrapper" id="marqueeWrapper" role="region" aria-label="Opiniones de clientes" tabindex="0">
+                <div class="reviews-marquee-track" id="marqueeTrack"></div>
+            </div>
+            <button type="button" class="reviews-arrow" id="reviewsNext" aria-label="Ver más testimonios" aria-controls="marqueeWrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+            </button>
         </div>
 
         <div class="reviews-cta">
@@ -447,7 +434,7 @@
         </div>
     </div>
 
-    <!--====== 5. SECCIÓN CONTACTO ======-->
+    <!--====== 6. SECCIÓN CONTACTO ======-->
     <section id="contacto" class="contacto_celeste">
         <div class="container">
             <div class="row align-items-center justify-content-center">
